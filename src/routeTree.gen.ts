@@ -15,8 +15,10 @@ import { Route as HardwareStoresRouteImport } from './routes/hardware-stores'
 import { Route as JewelryShopsRouteImport } from './routes/jewelry-shops'
 import { Route as LiquorStoresRouteImport } from './routes/liquor-stores'
 import { Route as PharmaciesRouteImport } from './routes/pharmacies'
+import { Route as PosHardwareRouteImport } from './routes/pos-hardware'
 import { Route as RestaurantsRouteImport } from './routes/restaurants'
 import { Route as RetailShopsRouteImport } from './routes/retail-shops'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SupermarketsRouteImport } from './routes/supermarkets'
 
 const IndexRoute = IndexRouteImport.update({
@@ -49,6 +51,11 @@ const PharmaciesRoute = PharmaciesRouteImport.update({
   path: '/pharmacies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosHardwareRoute = PosHardwareRouteImport.update({
+  id: '/pos-hardware',
+  path: '/pos-hardware',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RestaurantsRoute = RestaurantsRouteImport.update({
   id: '/restaurants',
   path: '/restaurants',
@@ -57,6 +64,11 @@ const RestaurantsRoute = RestaurantsRouteImport.update({
 const RetailShopsRoute = RetailShopsRouteImport.update({
   id: '/retail-shops',
   path: '/retail-shops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SupermarketsRoute = SupermarketsRouteImport.update({
@@ -72,8 +84,10 @@ export interface FileRoutesByFullPath {
   '/jewelry-shops': typeof JewelryShopsRoute
   '/liquor-stores': typeof LiquorStoresRoute
   '/pharmacies': typeof PharmaciesRoute
+  '/pos-hardware': typeof PosHardwareRoute
   '/restaurants': typeof RestaurantsRoute
   '/retail-shops': typeof RetailShopsRoute
+  '/shop': typeof ShopRoute
   '/supermarkets': typeof SupermarketsRoute
 }
 export interface FileRoutesByTo {
@@ -83,8 +97,10 @@ export interface FileRoutesByTo {
   '/jewelry-shops': typeof JewelryShopsRoute
   '/liquor-stores': typeof LiquorStoresRoute
   '/pharmacies': typeof PharmaciesRoute
+  '/pos-hardware': typeof PosHardwareRoute
   '/restaurants': typeof RestaurantsRoute
   '/retail-shops': typeof RetailShopsRoute
+  '/shop': typeof ShopRoute
   '/supermarkets': typeof SupermarketsRoute
 }
 export interface FileRoutesById {
@@ -95,8 +111,10 @@ export interface FileRoutesById {
   '/jewelry-shops': typeof JewelryShopsRoute
   '/liquor-stores': typeof LiquorStoresRoute
   '/pharmacies': typeof PharmaciesRoute
+  '/pos-hardware': typeof PosHardwareRoute
   '/restaurants': typeof RestaurantsRoute
   '/retail-shops': typeof RetailShopsRoute
+  '/shop': typeof ShopRoute
   '/supermarkets': typeof SupermarketsRoute
 }
 export interface FileRouteTypes {
@@ -108,8 +126,10 @@ export interface FileRouteTypes {
     | '/jewelry-shops'
     | '/liquor-stores'
     | '/pharmacies'
+    | '/pos-hardware'
     | '/restaurants'
     | '/retail-shops'
+    | '/shop'
     | '/supermarkets'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -119,8 +139,10 @@ export interface FileRouteTypes {
     | '/jewelry-shops'
     | '/liquor-stores'
     | '/pharmacies'
+    | '/pos-hardware'
     | '/restaurants'
     | '/retail-shops'
+    | '/shop'
     | '/supermarkets'
   id:
     | '__root__'
@@ -130,8 +152,10 @@ export interface FileRouteTypes {
     | '/jewelry-shops'
     | '/liquor-stores'
     | '/pharmacies'
+    | '/pos-hardware'
     | '/restaurants'
     | '/retail-shops'
+    | '/shop'
     | '/supermarkets'
   fileRoutesById: FileRoutesById
 }
@@ -142,8 +166,10 @@ export interface RootRouteChildren {
   JewelryShopsRoute: typeof JewelryShopsRoute
   LiquorStoresRoute: typeof LiquorStoresRoute
   PharmaciesRoute: typeof PharmaciesRoute
+  PosHardwareRoute: typeof PosHardwareRoute
   RestaurantsRoute: typeof RestaurantsRoute
   RetailShopsRoute: typeof RetailShopsRoute
+  ShopRoute: typeof ShopRoute
   SupermarketsRoute: typeof SupermarketsRoute
 }
 
@@ -191,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PharmaciesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pos-hardware': {
+      id: '/pos-hardware'
+      path: '/pos-hardware'
+      fullPath: '/pos-hardware'
+      preLoaderRoute: typeof PosHardwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/restaurants': {
       id: '/restaurants'
       path: '/restaurants'
@@ -203,6 +236,13 @@ declare module '@tanstack/react-router' {
       path: '/retail-shops'
       fullPath: '/retail-shops'
       preLoaderRoute: typeof RetailShopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/supermarkets': {
@@ -222,8 +262,10 @@ const rootRouteChildren: RootRouteChildren = {
   JewelryShopsRoute: JewelryShopsRoute,
   LiquorStoresRoute: LiquorStoresRoute,
   PharmaciesRoute: PharmaciesRoute,
+  PosHardwareRoute: PosHardwareRoute,
   RestaurantsRoute: RestaurantsRoute,
   RetailShopsRoute: RetailShopsRoute,
+  ShopRoute: ShopRoute,
   SupermarketsRoute: SupermarketsRoute,
 }
 export const routeTree = rootRouteImport

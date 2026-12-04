@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X, Mail, MapPin, Phone, Facebook, Instagram } from "lucide-react";
 import logo from "@/assets/stellarpos-logo.png.asset.json";
 import { NAV_LINKS, SITE, WHATSAPP_URL } from "@/lib/site";
@@ -58,6 +58,7 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
+          <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="rounded-md px-3 py-2 text-sm font-semibold text-primary">Hardware Shop</Link>
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
@@ -95,6 +96,7 @@ export function Navbar() {
       {open && (
         <div className="border-t border-white/10 bg-navy lg:hidden">
           <div className="section-shell flex flex-col gap-1 py-4">
+            <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-semibold text-primary">Hardware Shop</Link>
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}

@@ -1,0 +1,25 @@
+import { describe, expect, test } from "bun:test";
+import { filterHardware, hardwareOrderUrl, productPricing } from "../lib/hardware";
+
+const product = { id: "scanner-001", slug: "scanner", name: "Barcode Scanner", category: "scanners", brand: "", model: "", description: "A scanner", specs: {}, price: 200000, salePrice: 150000, stock: "available", image: "", imageIsIllustration: false, featured: false };
+
+describe("hardware catalog rules", () => {
+  test("discounts show the reduced price and original price", () => {
+    expect(productPricing(product)).toEqual({ current: 150000, original: 200000, discount: 25 });
+  });
+  test("unconfirmed prices never become zero-price offers", () => {
+    expect(productPricing({ price: null, salePrice: 150000 })).toEqual({ current: null, original: null, discount: 0 });
+  });
+  test("a sale must be lower than the regular price", () => {
+    expect(productPricing({ price: 200000, salePrice: 250000 })).toEqual({ current: 200000, original: null, discount: 0 });
+  });
+  test("one-click ordering includes item price and the StellarPOS WhatsApp number", () => {
+    const url = new URL(hardwareOrderUrl(product));
+    expect(url.origin + url.pathname).toBe("https://wa.me/255723451650");
+    expect(url.searchParams.get("text")).toContain("Barcode Scanner listed at TZS 150,000");
+  });
+  test("category and keyword filtering both apply", () => {
+    expect(filterHardware([product], "scanner", "scanners", "name")).toHaveLength(1);
+    expect(filterHardware([product], "scanner", "labels", "name")).toHaveLength(0);
+  });
+});
