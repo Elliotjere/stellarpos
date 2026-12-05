@@ -31,8 +31,9 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="text-sm font-bold text-navy-foreground">Quick links</h2>
           <ul className="mt-4 space-y-2.5">
-            <li><Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="text-sm text-navy-foreground/70 hover:text-primary">POS Hardware Shop</Link></li>
-            {NAV_LINKS.map((l) => (
+            <li><a href="/#home" className="text-sm text-navy-foreground/70 hover:text-primary">Home</a></li>
+            <li><Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="text-sm text-navy-foreground/70 hover:text-primary">Shop</Link></li>
+            {NAV_LINKS.filter((l) => l.href !== "#home").map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-sm text-navy-foreground/70 hover:text-primary">{l.label}</a>
               </li>

@@ -58,8 +58,9 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-1 lg:flex">
-          <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="rounded-md px-3 py-2 text-sm font-semibold text-primary">Hardware Shop</Link>
-          {NAV_LINKS.map((l) => (
+          <a href={isHome ? "#home" : "/#home"} className="rounded-md px-3 py-2 text-sm font-medium text-navy-foreground/80 transition-colors hover:text-primary">Home</a>
+          <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="rounded-md px-3 py-2 text-sm font-semibold text-primary">Shop</Link>
+          {NAV_LINKS.filter((l) => l.href !== "#home").map((l) => (
             <a
               key={l.href}
               href={isHome ? l.href : `/${l.href}`}
@@ -96,8 +97,9 @@ export function Navbar() {
       {open && (
         <div className="border-t border-white/10 bg-navy lg:hidden">
           <div className="section-shell flex flex-col gap-1 py-4">
-            <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-semibold text-primary">Hardware Shop</Link>
-            {NAV_LINKS.map((l) => (
+            <a href={isHome ? "#home" : "/#home"} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-medium text-navy-foreground/85 hover:text-primary">Home</a>
+            <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-semibold text-primary">Shop</Link>
+            {NAV_LINKS.filter((l) => l.href !== "#home").map((l) => (
               <a
                 key={l.href}
                 href={isHome ? l.href : `/${l.href}`}

@@ -13,10 +13,12 @@ describe("hardware catalog rules", () => {
   test("a sale must be lower than the regular price", () => {
     expect(productPricing({ price: 200000, salePrice: 250000 })).toEqual({ current: 200000, original: null, discount: 0 });
   });
-  test("one-click ordering includes item price and the StellarPOS WhatsApp number", () => {
+  test("one-click ordering excludes prices and uses the StellarPOS WhatsApp number", () => {
     const url = new URL(hardwareOrderUrl(product));
     expect(url.origin + url.pathname).toBe("https://wa.me/255723451650");
-    expect(url.searchParams.get("text")).toContain("Barcode Scanner listed at TZS 150,000");
+    expect(url.searchParams.get("text")).toContain("Barcode Scanner");
+    expect(url.searchParams.get("text")).not.toContain("150,000");
+    expect(url.searchParams.get("text")).not.toContain("TZS");
   });
   test("category and keyword filtering both apply", () => {
     expect(filterHardware([product], "scanner", "scanners", "name")).toHaveLength(1);

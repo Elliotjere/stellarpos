@@ -13,6 +13,8 @@ export interface HardwareProduct {
   salePrice: number | null;
   stock: "available" | "out-of-stock" | "confirm";
   image: string;
+  gallery?: string[];
+  source?: string;
   imageIsIllustration: boolean;
   featured: boolean;
 }
@@ -30,8 +32,7 @@ export function productPricing(product: Pick<HardwareProduct, "price" | "salePri
 export const formatTZS = (price: number) => `TZS ${new Intl.NumberFormat("en-TZ").format(price)}`;
 
 export function hardwareOrderUrl(product: HardwareProduct) {
-  const { current } = productPricing(product);
-  const message = `Hello Stellar Technologies, I would like to order ${product.name}${product.model ? ` (Model: ${product.model})` : ""}${current === null ? ". Please share the price" : ` listed at ${formatTZS(current)}`}. Please confirm availability and delivery options. Product reference: ${product.id}.`;
+  const message = `Hello Stellar Technologies, I am interested in ${product.name}${product.model ? ` (Model: ${product.model})` : ""}. Please confirm the configuration, availability and delivery options. Product reference: ${product.id}.`;
   return `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(message)}`;
 }
 
