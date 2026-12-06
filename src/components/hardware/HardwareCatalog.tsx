@@ -49,7 +49,7 @@ export function HardwareCatalog({ products, filters, onFilters }: { products: Ha
           </article>)}
         </div>
         {visible.length === 0 && <div className="py-20 text-center"><Package className="mx-auto mb-4 size-9 text-muted-foreground" /><h3 className="text-xl font-bold">No matching products</h3><Button variant="outline" className="mt-5" onClick={() => onFilters({ q: "", category: "all", sort: "featured" })}>Reset filters</Button></div>}
-        <p className="mt-6 text-xs text-muted-foreground">Confirm the exact configuration and availability with our sales team. Generic category images are illustrative.</p>
+        <p className="mt-6 text-xs text-muted-foreground">Confirm the exact configuration and availability with our sales team.</p>
       </div>
     </div>
     <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>

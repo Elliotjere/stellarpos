@@ -5,8 +5,14 @@ import { HARDWARE_PRODUCTS } from "../data/hardware";
 const product = { id: "scanner-001", slug: "scanner", name: "Barcode Scanner", category: "scanners", brand: "", model: "", description: "A scanner", specs: {}, price: 200000, salePrice: 150000, stock: "available", image: "", imageIsIllustration: false, featured: false };
 
 describe("hardware catalog rules", () => {
+  test("the shop contains only the 70 original-photo products, without AI-generated placeholders", () => {
+    expect(HARDWARE_PRODUCTS).toHaveLength(70);
+    expect(HARDWARE_PRODUCTS.filter((item) => item.imageIsIllustration)).toHaveLength(0);
+    expect(HARDWARE_PRODUCTS.some((item) => item.id === "touch-pos-terminal")).toBe(false);
+    expect(HARDWARE_PRODUCTS.some((item) => item.id === "kitchen-display")).toBe(false);
+  });
   test("all imported products exclude supplier selling prices", () => {
-    expect(HARDWARE_PRODUCTS.length).toBeGreaterThan(90);
+    expect(HARDWARE_PRODUCTS.length).toBeGreaterThan(0);
     for (const item of HARDWARE_PRODUCTS) {
       expect(item.price).toBeNull();
       expect(item.salePrice).toBeNull();

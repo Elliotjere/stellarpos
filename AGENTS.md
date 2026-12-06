@@ -12,3 +12,4 @@
 - Keep hardware product records separate from storefront rendering and use the shared typed product/pricing helpers; a future admin-published data source must replace the catalog without rewriting the shop UI.
 - Keep price fields nullable for future admin-published records, but the current catalog presentation and enquiries omit prices and structured-data offers; stock remains sourced only from approved records.
 - Keep imported manufacturer and supplier specifications in separate typed data modules with source provenance and model-specific asset pointers, so storefront rendering stays independent of data ingestion.
+- Exclude records marked imageIsIllustration from the assembled shop catalog so generated fallback photos never appear in storefront results or structured data.
