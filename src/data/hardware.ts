@@ -7,6 +7,9 @@ import labels from "@/assets/hardware/labels.asset.json";
 import ribbons from "@/assets/hardware/ribbons.asset.json";
 import display from "@/assets/hardware/display.asset.json";
 import type { HardwareProduct } from "@/lib/hardware";
+import { HBA_PRODUCTS } from "@/data/hardware-hba";
+import { SUPPLIED_TERMINALS } from "@/data/hardware-terminals";
+import { SUPPLIER_PRODUCTS } from "@/data/hardware-suppliers";
 
 export const HARDWARE_CATEGORIES = [
   { id: "all", name: "All products" },
@@ -27,6 +30,9 @@ function product(id: string, name: string, category: string, image: string, desc
 }
 
 export const HARDWARE_PRODUCTS: HardwareProduct[] = [
+  ...SUPPLIED_TERMINALS,
+  ...HBA_PRODUCTS,
+  ...SUPPLIER_PRODUCTS,
   product("touch-pos-terminal", "Touchscreen POS Terminal", "terminals", terminal.url, "An all-in-one counter terminal for billing, inventory and daily retail operations. Ask our team to recommend a configuration for your shop.", { Application: "Retail, supermarket & pharmacy checkout", Configuration: "Processor, memory and operating system to be confirmed" }),
   product("pos-monitor", "POS Touch Monitor", "terminals", terminal.url, "A touch-enabled display for an existing POS computer. Confirm screen size, connections and mounting requirements before ordering.", { Application: "Counter display", Compatibility: "Confirm computer connections and touch drivers" }),
   product("barcode-scanner", "Handheld Barcode Scanner", "scanners", scanner.url, "Scan product labels at checkout or during stock-taking. Choose the scanning capability and connection that match your barcodes.", { Options: "Ask about 1D, 2D and QR scanning", Connection: "Confirm USB or wireless model" }),

@@ -1,9 +1,24 @@
 import { describe, expect, test } from "bun:test";
 import { filterHardware, hardwareOrderUrl, productPricing } from "../lib/hardware";
+import { HARDWARE_PRODUCTS } from "../data/hardware";
 
 const product = { id: "scanner-001", slug: "scanner", name: "Barcode Scanner", category: "scanners", brand: "", model: "", description: "A scanner", specs: {}, price: 200000, salePrice: 150000, stock: "available", image: "", imageIsIllustration: false, featured: false };
 
 describe("hardware catalog rules", () => {
+  test("all imported products exclude supplier selling prices", () => {
+    expect(HARDWARE_PRODUCTS.length).toBeGreaterThan(90);
+    for (const item of HARDWARE_PRODUCTS) {
+      expect(item.price).toBeNull();
+      expect(item.salePrice).toBeNull();
+    }
+  });
+  test("the uploaded TP156 Core i3 and Core i5 variants stay distinct", () => {
+    expect(HARDWARE_PRODUCTS.find((p) => p.id === "tp156-i3")?.specs["CPU"]).toBe("Intel Core i3, 4th generation");
+    expect(HARDWARE_PRODUCTS.find((p) => p.id === "tp156-i5")?.specs["CPU"]).toBe("Intel Core i5, 4th generation");
+  });
+  test("HBA Android A2 specifications are taken from the supplied workbook", () => {
+    expect(HARDWARE_PRODUCTS.find((p) => p.model === "HBA-A2")?.specs["Storage"]).toBe("32GB eMMC");
+  });
   test("discounts show the reduced price and original price", () => {
     expect(productPricing(product)).toEqual({ current: 150000, original: 200000, discount: 25 });
   });
