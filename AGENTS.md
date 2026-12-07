@@ -13,3 +13,4 @@
 - Keep price fields nullable for future admin-published records, but the current catalog presentation and enquiries omit prices and structured-data offers; stock remains sourced only from approved records.
 - Keep imported manufacturer and supplier specifications in separate typed data modules with source provenance and model-specific asset pointers, so storefront rendering stays independent of data ingestion.
 - Exclude records marked imageIsIllustration from the assembled shop catalog so generated fallback photos never appear in storefront results or structured data.
+- Keep distributor records without a matching original photo out of the assembled catalog; retain their specifications in the source module so a supplied photo can publish them later.

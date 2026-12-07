@@ -2,6 +2,7 @@ import type { HardwareProduct } from "@/lib/hardware";
 import { HBA_PRODUCTS } from "@/data/hardware-hba";
 import { SUPPLIED_TERMINALS } from "@/data/hardware-terminals";
 import { SUPPLIER_PRODUCTS } from "@/data/hardware-suppliers";
+import { ZKTECO_PRODUCTS } from "@/data/hardware-zkteco";
 
 export const HARDWARE_CATEGORIES = [
   { id: "all", name: "All products" },
@@ -12,7 +13,8 @@ export const HARDWARE_CATEGORIES = [
   { id: "drawers", name: "Cash drawers" },
   { id: "labels", name: "Labels & tags" },
   { id: "ribbons", name: "Resin ribbons" },
-  { id: "displays", name: "Kitchen displays & mounts" },
+  { id: "displays", name: "Customer & kitchen displays" },
+  { id: "readers", name: "Card & fingerprint readers" },
 ];
 
 // Replace this catalog source with approved admin-published records later.
@@ -21,4 +23,5 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
   ...SUPPLIED_TERMINALS,
   ...HBA_PRODUCTS,
   ...SUPPLIER_PRODUCTS,
-].filter((product) => !product.imageIsIllustration);
+  ...ZKTECO_PRODUCTS,
+].filter((product) => !product.imageIsIllustration && product.image.trim().length > 0);

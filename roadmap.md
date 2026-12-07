@@ -8,6 +8,12 @@
 - [x] Rename navigation to Shop, immediately after Home; verify ordering and product enquiries.
 - Future phase: admin product upload portal, not included in this storefront phase.
 
+## ZKTeco distributor import
+- [x] Extract all 13 models and specifications from the ZKTeco POS sheet, excluding supplier prices and promotions.
+- [x] Recover and match original embedded photos, including the ZKBio330 in-cell image.
+- [x] Verify the 12 photo-backed products, search, categories, details and WhatsApp enquiries.
+- [ ] Publish ZKC0405S after the owner supplies its original product photo; specifications are extracted but withheld from the shop.
+
 All tasks complete:
 - [x] Replaced the restaurant hero image with the supplied StellarPOS restaurant photo.
 - [x] Created the SEO-focused supermarket industry page (/supermarkets).
