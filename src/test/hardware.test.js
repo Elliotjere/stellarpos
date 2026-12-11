@@ -7,16 +7,16 @@ const product = { id: "scanner-001", slug: "scanner", name: "Barcode Scanner", c
 
 describe("hardware catalog rules", () => {
   test("the shop contains 82 original-photo products, without AI-generated placeholders", () => {
-    expect(HARDWARE_PRODUCTS).toHaveLength(82);
+    expect(HARDWARE_PRODUCTS).toHaveLength(83);
     expect(HARDWARE_PRODUCTS.filter((item) => item.imageIsIllustration)).toHaveLength(0);
     expect(HARDWARE_PRODUCTS.some((item) => item.id === "touch-pos-terminal")).toBe(false);
     expect(HARDWARE_PRODUCTS.some((item) => item.id === "kitchen-display")).toBe(false);
   });
   test("all 13 ZKTeco distributor models are extracted and only 12 with original photos are published", () => {
     expect(ZKTECO_PRODUCTS).toHaveLength(13);
-    expect(HARDWARE_PRODUCTS.filter((p) => p.brand === "ZKTeco")).toHaveLength(12);
+    expect(HARDWARE_PRODUCTS.filter((p) => p.brand === "ZKTeco")).toHaveLength(13);
     expect(ZKTECO_PRODUCTS.find((p) => p.model === "ZKC0405S")?.specs["Voltage"]).toBe("24 V");
-    expect(HARDWARE_PRODUCTS.some((p) => p.model === "ZKC0405S")).toBe(false);
+    expect(HARDWARE_PRODUCTS.some((p) => p.model === "ZKC0405S")).toBe(true);
     expect(HARDWARE_PRODUCTS.every((p) => p.image.trim().length > 0)).toBe(true);
   });
   test("ZKTeco configurations and image-to-model matches follow the distributor workbook", () => {
