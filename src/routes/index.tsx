@@ -27,7 +27,7 @@ const organizationSchema = {
     "Stellar Technologies Limited develops StellarPOS, a point of sale and inventory management system for businesses in Tanzania.",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Kisiwani Street, Ubungo",
+    streetAddress: "2nd floor, Petronilla House, Mbezi Beach",
     addressLocality: "Dar es Salaam",
     addressCountry: "TZ",
   },
@@ -52,7 +52,7 @@ const localBusinessSchema = {
   priceRange: "TZS 360,000 - TZS 960,000",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Kisiwani Street, Ubungo",
+    streetAddress: "2nd floor, Petronilla House, Mbezi Beach",
     addressLocality: "Dar es Salaam",
     addressRegion: "Dar es Salaam",
     addressCountry: "TZ",

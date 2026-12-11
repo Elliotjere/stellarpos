@@ -20,6 +20,7 @@ import { Route as RestaurantsRouteImport } from './routes/restaurants'
 import { Route as RetailShopsRouteImport } from './routes/retail-shops'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SupermarketsRouteImport } from './routes/supermarkets'
+import { Route as PosHardwareSlugRouteImport } from './routes/pos-hardware_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const SupermarketsRoute = SupermarketsRouteImport.update({
   path: '/supermarkets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosHardwareSlugRoute = PosHardwareSlugRouteImport.update({
+  id: '/pos-hardware_/$slug',
+  path: '/pos-hardware/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/retail-shops': typeof RetailShopsRoute
   '/shop': typeof ShopRoute
   '/supermarkets': typeof SupermarketsRoute
+  '/pos-hardware/$slug': typeof PosHardwareSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/retail-shops': typeof RetailShopsRoute
   '/shop': typeof ShopRoute
   '/supermarkets': typeof SupermarketsRoute
+  '/pos-hardware/$slug': typeof PosHardwareSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/retail-shops': typeof RetailShopsRoute
   '/shop': typeof ShopRoute
   '/supermarkets': typeof SupermarketsRoute
+  '/pos-hardware_/$slug': typeof PosHardwareSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/retail-shops'
     | '/shop'
     | '/supermarkets'
+    | '/pos-hardware/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/retail-shops'
     | '/shop'
     | '/supermarkets'
+    | '/pos-hardware/$slug'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/retail-shops'
     | '/shop'
     | '/supermarkets'
+    | '/pos-hardware_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   RetailShopsRoute: typeof RetailShopsRoute
   ShopRoute: typeof ShopRoute
   SupermarketsRoute: typeof SupermarketsRoute
+  PosHardwareSlugRoute: typeof PosHardwareSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupermarketsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pos-hardware_/$slug': {
+      id: '/pos-hardware_/$slug'
+      path: '/pos-hardware/$slug'
+      fullPath: '/pos-hardware/$slug'
+      preLoaderRoute: typeof PosHardwareSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   RetailShopsRoute: RetailShopsRoute,
   ShopRoute: ShopRoute,
   SupermarketsRoute: SupermarketsRoute,
+  PosHardwareSlugRoute: PosHardwareSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

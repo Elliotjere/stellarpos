@@ -69,7 +69,7 @@ export function Contact() {
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                   <address className="not-italic text-muted-foreground">
-                    Kisiwani Street,<br />Ubungo,<br />Dar es Salaam, Tanzania
+                    2nd floor, Petronilla House,<br />Mbezi Beach,<br />Dar es Salaam, Tanzania
                   </address>
                 </li>
                 <li className="flex items-start gap-3">

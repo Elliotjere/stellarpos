@@ -14,3 +14,4 @@
 - Keep imported manufacturer and supplier specifications in separate typed data modules with source provenance and model-specific asset pointers, so storefront rendering stays independent of data ingestion.
 - Exclude records marked imageIsIllustration from the assembled shop catalog so generated fallback photos never appear in storefront results or structured data.
 - Keep distributor records without a matching original photo out of the assembled catalog; retain their specifications in the source module so a supplied photo can publish them later.
+- Each shop product has its own page at /pos-hardware/<slug> (route file pos-hardware_.$slug.tsx, not nested) with Product JSON-LD without offers; catalog cards link there instead of a modal. Why: per-product SEO.

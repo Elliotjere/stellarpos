@@ -32,7 +32,7 @@ export function Navbar() {
             </a>
             <span className="inline-flex items-center gap-2">
               <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-              {SITE.address.street}, {SITE.address.city}
+              {SITE.address.street}, {SITE.address.city}, {SITE.address.country}
             </span>
             <a className="inline-flex items-center gap-2 hover:text-primary" href={`tel:+${SITE.phoneRaw}`}>
               <Phone className="size-3.5 text-primary" aria-hidden="true" /> {SITE.phoneDisplay}
@@ -59,7 +59,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1 lg:flex">
           <a href={isHome ? "#home" : "/#home"} className="rounded-md px-3 py-2 text-sm font-medium text-navy-foreground/80 transition-colors hover:text-primary">Home</a>
-          <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="rounded-md px-3 py-2 text-sm font-semibold text-primary">Shop</Link>
+          <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} className="rounded-md px-3 py-2 text-sm font-medium text-navy-foreground/80 transition-colors hover:text-primary" activeProps={{ className: "text-primary" }}>Shop</Link>
           {NAV_LINKS.filter((l) => l.href !== "#home").map((l) => (
             <a
               key={l.href}
@@ -98,7 +98,7 @@ export function Navbar() {
         <div className="border-t border-white/10 bg-navy lg:hidden">
           <div className="section-shell flex flex-col gap-1 py-4">
             <a href={isHome ? "#home" : "/#home"} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-medium text-navy-foreground/85 hover:text-primary">Home</a>
-            <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-semibold text-primary">Shop</Link>
+            <Link to="/pos-hardware" search={{ q: "", category: "all", sort: "featured" }} onClick={() => setOpen(false)} className="rounded-md px-2 py-2.5 text-sm font-medium text-navy-foreground/85 hover:text-primary" activeProps={{ className: "text-primary" }}>Shop</Link>
             {NAV_LINKS.filter((l) => l.href !== "#home").map((l) => (
               <a
                 key={l.href}

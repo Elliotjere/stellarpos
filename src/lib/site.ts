@@ -6,7 +6,7 @@ export const SITE = {
   phoneRaw: "255723451650",
   email: "sales@possystemtanzania.com",
   address: {
-    street: "Kisiwani Street, Ubungo",
+    street: "Mbezi Beach",
     city: "Dar es Salaam",
     country: "Tanzania",
   },
