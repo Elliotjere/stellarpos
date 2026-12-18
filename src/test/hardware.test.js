@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { filterHardware, hardwareOrderUrl, productPricing, hardwareCatalogSchema, hardwareDetailSchema } from "../lib/hardware";
+import { filterHardware, hardwareOrderUrl, productPricing, hardwareCatalogSchema, hardwareDetailSchema, hardwareEnquiryLabel, hardwareStockLabel, IMPORT_TERMS } from "../lib/hardware";
 import { HARDWARE_PRODUCTS } from "../data/hardware";
 import { ZKTECO_PRODUCTS } from "../data/hardware-zkteco";
 
@@ -32,9 +32,9 @@ describe("hardware catalog rules", () => {
       expect(p.description).not.toContain("LIMITED OFFER");
     }
   });
-  test("all imported products exclude supplier selling prices", () => {
+  test("HBA products exclude supplier selling prices", () => {
     expect(HARDWARE_PRODUCTS.length).toBeGreaterThan(0);
-    for (const item of HARDWARE_PRODUCTS.filter((p) => p.brand !== "ZKTeco")) {
+    for (const item of HARDWARE_PRODUCTS.filter((p) => p.procurement === "china-import")) {
       expect(item.price).toBeNull();
       expect(item.salePrice).toBeNull();
     }
@@ -103,4 +103,76 @@ test("offer availability reflects only confirmed stock", () => {
 test("every hardware product has a canonical-domain sitemap entry", async () => {
   const sitemap = await Bun.file("public/sitemap.xml").text();
   for (const p of HARDWARE_PRODUCTS) expect(sitemap).toContain(`<loc>https://possystemtanzania.com/pos-hardware/${p.slug}</loc>`);
+});
+
+const additionalRetailPrices = {
+  "d156": 1600000,
+  "pq8": 1450000,
+  "ps66": 1200000,
+  "psds66": 1600000,
+  "pstpds": 1550000,
+  "ss-pq3i": 1450000,
+  "tn380": 1300000,
+  "tn380ds": 1600000,
+  "tp156-i3": 1200000,
+  "tp156-i5": 1350000,
+  "tp156-i7": 1400000,
+  "romeson-drawer": 275000,
+  "romeson-bs31": 250000,
+  "romeson-cp410": 350000,
+  "romeson-h10": 600000,
+  "romeson-kt58": 250000,
+  "romeson-lp41": 450000,
+  "romeson-posk1": 1550000,
+  "romeson-qp160": 350000,
+  "romeson-qp250": 250000,
+  "romeson-drawer355": 250000,
+  "romeson-t25w": 250000,
+  "romeson-zj80": 280000,
+  "hatua-zebra-tlp2824-thermal-transfer-printer": 550000,
+  "hatua-detonger-dp30s-barcode-label-printer": 2500000,
+  "hatua-cryogenic-labels-32mmx25mm-2-across-10000-labels": 400000,
+  "hatua-thermal-transfer-labels-100mmx10mm-3500-labels": 45000,
+  "hatua-direct-thermal-labels-24-5mmx44mm-3-across-1500-labels": 55000,
+  "hatua-shipping-label-printer-xprinter-xp-420b": 450000,
+  "hatua-zebra-5095-resin-thermal-transfer-ribbons-60mm-x-300mm": 150000,
+  "hatua-zebra-gk420d-direct-thermal-printer": 1600000,
+  "hatua-zebra-zd220d-barcode-printer": 1000000
+};
+for (const [slug, amount] of Object.entries(additionalRetailPrices)) {
+  test(`${slug} publishes the exact approved retail price`, () => {
+    const p = HARDWARE_PRODUCTS.find((p) => p.slug === slug);
+    expect(p).toBeDefined();
+    expect(p.price).toBe(amount);
+    expect(hardwareDetailSchema(p, p.category).offers.price).toBe(amount);
+    expect(hardwareDetailSchema(p, p.category).offers).not.toHaveProperty("availability");
+  });
+}
+test("45 priced devices and 38 quote-only devices retain truthful markup", () => {
+  expect(HARDWARE_PRODUCTS.filter((p) => productPricing(p).current !== null)).toHaveLength(45);
+  const unpriced = HARDWARE_PRODUCTS.filter((p) => productPricing(p).current === null);
+  expect(unpriced).toHaveLength(38);
+  expect(unpriced.filter((p) => p.source?.includes("hatuaitsolutions.com"))).toHaveLength(10);
+  for (const p of unpriced) expect(hardwareDetailSchema(p, p.category)["@type"]).toBe("WebPage");
+});
+test("all 28 HBA devices are not locally stocked but accept import enquiries", () => {
+  const imports = HARDWARE_PRODUCTS.filter((p) => p.brand === "HBAPOS");
+  expect(imports).toHaveLength(28);
+  for (const p of imports) {
+    expect(p.procurement).toBe("china-import");
+    expect(p.stock).toBe("out-of-stock");
+    expect(hardwareStockLabel(p)).toBe("Not in local stock · Import to order");
+    expect(hardwareEnquiryLabel(p)).toBe("Request import quotation");
+    const message = new URL(hardwareOrderUrl(p)).searchParams.get("text");
+    expect(message).toContain(p.name);
+    expect(message).toContain("not in local stock");
+    expect(message).toContain("50% advance after quotation approval and 50% on delivery");
+    expect(message).toContain("latest China supplier price");
+  }
+  expect(IMPORT_TERMS.payment).toBe("50% advance after quotation approval · 50% on delivery");
+});
+test("unpriced local supplier items ask for a quotation, not instant pricing", () => {
+  const p = HARDWARE_PRODUCTS.find((p) => p.source?.includes("hatuaitsolutions.com") && p.price === null);
+  expect(hardwareEnquiryLabel(p)).toBe("Request a quote on WhatsApp");
+  expect(new URL(hardwareOrderUrl(p)).searchParams.get("text")).toContain("current quotation");
 });

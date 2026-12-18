@@ -26,3 +26,9 @@ All tasks complete:
 - [x] Prevent incomplete Product rich-result markup on unpriced detail pages.
 - [x] Publish the 13 ZKTeco retail prices and corresponding offers using supplied amounts without VAT additions or wording.
 - [x] Run regression tests and browser checks.
+
+## Additional retail prices and import enquiries
+- [x] Apply the 32 approved retail prices; preserve blanks and existing ZKTeco prices.
+- [x] Show HBA quotation-first imports, not in local stock, and 50% advance / 50% on delivery.
+- [x] Add an interactive gallery using existing product photos and specification sheets.
+- [x] Test pricing, enquiry messages, search markup, desktop and mobile galleries.

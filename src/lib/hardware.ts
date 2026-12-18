@@ -12,6 +12,7 @@ export interface HardwareProduct {
   price: number | null;
   salePrice: number | null;
   stock: "available" | "out-of-stock" | "confirm";
+  procurement?: "china-import";
   image: string;
   gallery?: string[];
   source?: string;
@@ -30,6 +31,26 @@ export function productPricing(product: Pick<HardwareProduct, "price" | "salePri
 }
 
 export const formatTZS = (price: number) => `TZS ${new Intl.NumberFormat("en-TZ").format(price)}`;
+
+export const IMPORT_TERMS = {
+  status: "Not in local stock · Import to order",
+  payment: "50% advance after quotation approval · 50% on delivery",
+  steps: [
+    { title: "1. Request a quotation", description: "Contact us about this device. We check current pricing and availability with our China supplier, then send you a quotation and estimated delivery time." },
+    { title: "2. Approve your quote", description: "After approving the quotation and delivery terms, pay a 50% advance to confirm your commitment to the order." },
+    { title: "3. Receive your goods", description: "Pay the remaining 50% when the goods are delivered. Delivery timing is confirmed with your quotation, not guaranteed in advance." },
+  ],
+};
+
+export function hardwareEnquiryLabel(product: HardwareProduct) {
+  if (product.procurement === "china-import") return "Request import quotation";
+  return productPricing(product).current === null ? "Request a quote on WhatsApp" : "Order on WhatsApp";
+}
+
+export function hardwareStockLabel(product: HardwareProduct) {
+  if (product.procurement === "china-import") return IMPORT_TERMS.status;
+  return product.stock === "available" ? "Available" : product.stock === "out-of-stock" ? "Out of stock" : "Confirm availability";
+}
 
 export function hardwareCatalogSchema(products: HardwareProduct[], description: string) {
   const url = `${SITE.domain}/pos-hardware`;
@@ -62,7 +83,12 @@ export function hardwareDetailSchema(product: HardwareProduct, category: string)
 }
 
 export function hardwareOrderUrl(product: HardwareProduct) {
-  const message = `Hello Stellar Technologies, I am interested in ${product.name}${product.model ? ` (Model: ${product.model})` : ""}. Please confirm the configuration, availability and delivery options. Product reference: ${product.id}.`;
+  const request = product.procurement === "china-import"
+    ? "Please check the latest China supplier price and share an import quotation and estimated delivery time. I understand this device is not in local stock, with 50% advance after quotation approval and 50% on delivery."
+    : productPricing(product).current === null
+      ? "Please send a current quotation and confirm the configuration, availability and delivery options."
+      : "Please confirm the configuration, availability and delivery options.";
+  const message = `Hello Stellar Technologies, I am interested in ${product.name}${product.model ? ` (Model: ${product.model})` : ""}. ${request} Product reference: ${product.id}.`;
   return `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(message)}`;
 }
 

@@ -3,13 +3,14 @@ import { Search, ArrowUpRight, Package, SlidersHorizontal, X } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { HARDWARE_CATEGORIES } from "@/data/hardware";
-import { filterHardware, formatTZS, productPricing, hardwareOrderUrl, type HardwareProduct } from "@/lib/hardware";
+import { filterHardware, formatTZS, productPricing, hardwareOrderUrl, hardwareEnquiryLabel, hardwareStockLabel, IMPORT_TERMS, type HardwareProduct } from "@/lib/hardware";
 
 export interface CatalogFilters { q: string; category: string; sort: string }
 
 export function OrderButton({ product }: { product: HardwareProduct }) {
-  return <Button asChild className="w-full bg-success text-primary-foreground hover:bg-success/90" disabled={product.stock === "out-of-stock"}>
-    {product.stock === "out-of-stock" ? <span>Out of stock</span> : <a href={hardwareOrderUrl(product)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Order on WhatsApp</a>}
+  const unavailable = product.stock === "out-of-stock" && product.procurement !== "china-import";
+  return <Button asChild className="w-full bg-success text-primary-foreground hover:bg-success/90" disabled={unavailable}>
+    {unavailable ? <span>Out of stock</span> : <a href={hardwareOrderUrl(product)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{hardwareEnquiryLabel(product)}</a>}
   </Button>;
 }
 
@@ -43,7 +44,7 @@ export function HardwareCatalog({ products, filters, onFilters }: { products: Ha
               <p className="mt-3 text-lg font-bold">{productPricing(product).current === null ? "Price on request" : formatTZS(productPricing(product).current!)}</p>
               <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{product.description}</p>
               <dl className="mt-3 space-y-1 text-xs leading-5">{Object.entries(product.specs).filter(([key]) => key !== "Model").slice(0, 3).map(([key, value]) => <div key={key}><dt className="inline font-semibold">{key}: </dt><dd className="inline text-muted-foreground">{value}</dd></div>)}</dl>
-              <div className="mt-auto pt-5"><p className="mb-4 mt-1 text-xs text-muted-foreground">{product.stock === "available" ? "Available" : product.stock === "out-of-stock" ? "Out of stock" : "Confirm availability"}</p><OrderButton product={product} /><Button asChild variant="ghost" className="mt-2 w-full"><Link to="/pos-hardware/$slug" params={{ slug: product.slug }}>Product details<ArrowUpRight /></Link></Button></div>
+              <div className="mt-auto pt-5"><p className="mb-4 mt-1 text-xs text-muted-foreground">{hardwareStockLabel(product)}</p>{product.procurement === "china-import" && <p className="mb-3 text-xs font-semibold text-primary">{IMPORT_TERMS.payment}</p>}<OrderButton product={product} /><Button asChild variant="ghost" className="mt-2 w-full"><Link to="/pos-hardware/$slug" params={{ slug: product.slug }}>Product details<ArrowUpRight /></Link></Button></div>
             </div>
           </article>)}
         </div>
