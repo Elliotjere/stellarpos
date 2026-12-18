@@ -31,6 +31,36 @@ export function productPricing(product: Pick<HardwareProduct, "price" | "salePri
 
 export const formatTZS = (price: number) => `TZS ${new Intl.NumberFormat("en-TZ").format(price)}`;
 
+export function hardwareCatalogSchema(products: HardwareProduct[], description: string) {
+  const url = `${SITE.domain}/pos-hardware`;
+  return { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", "@id": url, name: "POS Hardware in Tanzania", url, description, mainEntity: { "@id": `${url}#products` } },
+    { "@type": "ItemList", "@id": `${url}#products`, name: "StellarPOS hardware catalog", numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${url}/${p.slug}` })) },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.domain}/` },
+      { "@type": "ListItem", position: 2, name: "POS Hardware", item: url },
+    ] },
+  ] };
+}
+
+export function hardwareDetailSchema(product: HardwareProduct, category: string) {
+  const url = `${SITE.domain}/pos-hardware/${product.slug}`;
+  const price = productPricing(product).current;
+  // Quote-only pages stay indexable without incomplete Product rich-result markup.
+  if (price === null) return { "@type": "WebPage", name: product.name, description: product.description, url };
+  return {
+    "@type": "Product", name: product.name, description: product.description, sku: product.id,
+    image: [product.image.startsWith("http") ? product.image : `${SITE.domain}${product.image}`], url, category,
+    itemCondition: "https://schema.org/NewCondition",
+    ...(product.model ? { model: product.model, mpn: product.model } : {}),
+    ...(product.brand ? { brand: { "@type": "Brand", name: product.brand } } : {}),
+    additionalProperty: Object.entries(product.specs).map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+    offers: { "@type": "Offer", url, price, priceCurrency: "TZS", seller: { "@type": "Organization", name: SITE.company },
+      ...(product.stock === "confirm" ? {} : { availability: `https://schema.org/${product.stock === "available" ? "InStock" : "OutOfStock"}` }) },
+  };
+}
+
 export function hardwareOrderUrl(product: HardwareProduct) {
   const message = `Hello Stellar Technologies, I am interested in ${product.name}${product.model ? ` (Model: ${product.model})` : ""}. Please confirm the configuration, availability and delivery options. Product reference: ${product.id}.`;
   return `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(message)}`;

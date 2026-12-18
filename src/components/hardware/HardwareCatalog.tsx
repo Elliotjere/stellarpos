@@ -3,7 +3,7 @@ import { Search, ArrowUpRight, Package, SlidersHorizontal, X } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { HARDWARE_CATEGORIES } from "@/data/hardware";
-import { filterHardware, hardwareOrderUrl, type HardwareProduct } from "@/lib/hardware";
+import { filterHardware, formatTZS, productPricing, hardwareOrderUrl, type HardwareProduct } from "@/lib/hardware";
 
 export interface CatalogFilters { q: string; category: string; sort: string }
 
@@ -40,6 +40,7 @@ export function HardwareCatalog({ products, filters, onFilters }: { products: Ha
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{HARDWARE_CATEGORIES.find((c) => c.id === product.category)?.name}</p>
               <h3 className="min-h-12 text-base font-bold leading-6"><Link to="/pos-hardware/$slug" params={{ slug: product.slug }} className="hover:text-primary">{product.name}</Link></h3>
               {product.model && <p className="mt-1 break-words text-xs font-semibold text-primary">Model: {product.model}</p>}
+              <p className="mt-3 text-lg font-bold">{productPricing(product).current === null ? "Price on request" : formatTZS(productPricing(product).current!)}</p>
               <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{product.description}</p>
               <dl className="mt-3 space-y-1 text-xs leading-5">{Object.entries(product.specs).filter(([key]) => key !== "Model").slice(0, 3).map(([key, value]) => <div key={key}><dt className="inline font-semibold">{key}: </dt><dd className="inline text-muted-foreground">{value}</dd></div>)}</dl>
               <div className="mt-auto pt-5"><p className="mb-4 mt-1 text-xs text-muted-foreground">{product.stock === "available" ? "Available" : product.stock === "out-of-stock" ? "Out of stock" : "Confirm availability"}</p><OrderButton product={product} /><Button asChild variant="ghost" className="mt-2 w-full"><Link to="/pos-hardware/$slug" params={{ slug: product.slug }}>Product details<ArrowUpRight /></Link></Button></div>

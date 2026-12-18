@@ -12,10 +12,17 @@
 - [x] Extract all 13 models and specifications from the ZKTeco POS sheet, excluding supplier prices and promotions.
 - [x] Recover and match original embedded photos, including the ZKBio330 in-cell image.
 - [x] Verify the 12 photo-backed products, search, categories, details and WhatsApp enquiries.
-- [ ] Publish ZKC0405S after the owner supplies its original product photo; specifications are extracted but withheld from the shop.
+- [x] Publish ZKC0405S with the owner-supplied original product photo.
 
 All tasks complete:
 - [x] Replaced the restaurant hero image with the supplied StellarPOS restaurant photo.
 - [x] Created the SEO-focused supermarket industry page (/supermarkets).
 - [x] Linked the supermarket page from the home page, footer, and sitemap.
 - [x] Verified restaurant and supermarket pages on desktop and mobile.
+
+## Catalog SEO and retail pricing
+- [x] Replace catalog Product entries with CollectionPage and linked ItemList.
+- [x] Standardize canonical and Open Graph URLs on possystemtanzania.com; verify sitemap coverage.
+- [x] Prevent incomplete Product rich-result markup on unpriced detail pages.
+- [x] Publish the 13 ZKTeco retail prices and corresponding offers using supplied amounts without VAT additions or wording.
+- [x] Run regression tests and browser checks.

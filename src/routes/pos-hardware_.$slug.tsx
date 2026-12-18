@@ -4,8 +4,10 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { OrderButton } from "@/components/hardware/HardwareCatalog";
 import { HARDWARE_CATEGORIES, HARDWARE_PRODUCTS } from "@/data/hardware";
+import { SITE } from "@/lib/site";
+import { formatTZS, productPricing, hardwareDetailSchema } from "@/lib/hardware";
 
-const BASE = "https://stellarpos.lovable.app";
+const BASE = SITE.domain;
 const SHOP_SEARCH = { q: "", category: "all", sort: "featured" };
 
 export const Route = createFileRoute("/pos-hardware_/$slug")({
@@ -21,12 +23,11 @@ export const Route = createFileRoute("/pos-hardware_/$slug")({
     const category = HARDWARE_CATEGORIES.find((c) => c.id === p.category)?.name ?? "POS Hardware";
     const title = `${p.name} in Tanzania | Specs & Order | StellarPOS`;
     const description = `${p.name}${p.model ? ` (model ${p.model})` : ""} in Tanzania: full specifications, ${category.toLowerCase()} for your business. Order or ask for a quotation on WhatsApp.`.slice(0, 300);
-    const image = p.image.startsWith("http") ? p.image : `${BASE}${p.image}`;
     return {
       meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "product" }, { property: "og:url", content: url }, { name: "twitter:card", content: "summary" }],
       links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": [
-        { "@type": "Product", name: p.name, description: p.description, sku: p.id, image: [image], url, category, itemCondition: "https://schema.org/NewCondition", ...(p.model ? { model: p.model, mpn: p.model } : {}), ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}), additionalProperty: Object.entries(p.specs).map(([name, value]) => ({ "@type": "PropertyValue", name, value })) },
+        hardwareDetailSchema(p, category),
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE }, { "@type": "ListItem", position: 2, name: "Shop", item: `${BASE}/pos-hardware` }, { "@type": "ListItem", position: 3, name: p.name, item: url }] },
       ] }) }],
     };
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/pos-hardware_/$slug")({
 
 function ProductPage() {
   const { product: p } = Route.useLoaderData();
+  const price = productPricing(p).current;
   const category = HARDWARE_CATEGORIES.find((c) => c.id === p.category)?.name;
   const related = HARDWARE_PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
   return <><Navbar /><main className="bg-background">
@@ -51,7 +53,7 @@ function ProductPage() {
           <h1 className="mt-2 text-3xl font-extrabold leading-tight">{p.name}</h1>
           {p.model && <p className="mt-2 text-sm font-semibold text-primary">Model: {p.model}{p.brand ? ` · Brand: ${p.brand}` : ""}</p>}
           <p className="mt-4 leading-7 text-muted-foreground">{p.description}</p>
-          <div className="mt-6 max-w-sm"><OrderButton product={p} /><p className="mt-2 text-xs text-muted-foreground">Price on request — confirm availability with our sales team.</p></div>
+          <div className="mt-6 max-w-sm"><p className="mb-4 text-xl font-bold">{price === null ? "Price on request" : formatTZS(price)}</p><OrderButton product={p} /><p className="mt-2 text-xs text-muted-foreground">Confirm availability and delivery with our sales team.</p></div>
           <h2 className="mt-8 text-lg font-bold">Specifications</h2>
           <dl className="mt-2 divide-y divide-border">{Object.entries(p.specs).map(([k, v]) => <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-3 text-sm"><dt className="font-semibold">{k}</dt><dd className="break-words text-muted-foreground">{v}</dd></div>)}</dl>
         </div>
