@@ -14,7 +14,5 @@ export function ProductGallery({ product }: { product: HardwareProduct }) {
         <img src={image} alt="" width={80} height={80} loading="lazy" className="size-full object-contain" />
       </button>)}
     </div>}
-    <p className="mt-3 text-xs text-muted-foreground">{label(current, currentIndex)}{images.length > 1 ? " · Select a thumbnail to view it above." : ""}</p>
-    <a href={current} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-primary underline">Open full-size image</a>
   </section>;
 }
