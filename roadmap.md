@@ -32,3 +32,7 @@ All tasks complete:
 - [x] Show HBA quotation-first imports, not in local stock, and 50% advance / 50% on delivery.
 - [x] Add an interactive gallery using existing product photos and specification sheets.
 - [x] Test pricing, enquiry messages, search markup, desktop and mobile galleries.
+
+## Independent-hosting images
+- [x] Add a repeatable image export with local URL pointers and developer instructions.
+- [x] Export and verify all 104 images and deliver the portable image package; external deployment requires the developer to install the overlay.

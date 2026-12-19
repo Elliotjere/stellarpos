@@ -393,6 +393,30 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
+### Images for independent hosting
+
+The `.asset.json` files are image pointers, not image formats. Lovable serves
+their real JPG/PNG files from its asset service; an independent host does not
+automatically serve the same `/__l5e/assets-v1/` paths.
+
+Export all real images and matching local-path pointers into a portable overlay:
+
+```sh
+python3 -m pip install Pillow
+python3 scripts/export-images.py --output /tmp/stellarpos-portable-images
+```
+
+Copy **both** `public/` and `src/` from that export into a separate external-hosting
+checkout, merging directories and replacing matching pointer files. Existing
+image imports continue to work, now pointing to included JPG/PNG/WebP files.
+The export preserves dimensions and transparency, uses WebP only when smaller,
+and includes checksums and installation instructions. No CDN is needed by the
+exported images. Actual hosting must still support this app's server-rendered
+framework; this image export does not turn it into a static HTML site.
+
+Keep the Lovable-connected checkout on CDN pointers. Commit the exported binary
+images in your separate independent-hosting repository if you want photos in GitHub.
+
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
